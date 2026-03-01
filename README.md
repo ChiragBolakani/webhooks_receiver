@@ -113,6 +113,14 @@ Base URL: **http://localhost:8000** (or your host/port).
 | **POST** | `/webhooks/` | Create a webhook event. Body: `event_id`, `event_type`, `payload` (JSON). Idempotent: duplicate `event_id` → 200 "Duplicate ignored". |
 | **POST** | `/webhooks/<event_id>/retry/` | Retry processing for a failed (or received) event. Optional body: `{"payload": {"force_success": true}}` to force success. 404 if not found; 200 "Event already processed" if already processed. |
 
+### Postman collection
+
+A Postman collection is included for all API endpoints. Import it in Postman via **File → Import** and select:
+
+**`webhook_receiver.postman_collection.json`**
+
+Set the collection/base URL variable to your API base (e.g. `http://localhost:8000`) if needed, then run the requests.
+
 ### Example requests
 
 **Create event:**

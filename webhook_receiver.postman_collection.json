@@ -1,0 +1,530 @@
+{
+  "info": {
+    "_postman_id": "71e74e0b-71e5-4bb5-ab6c-0c3eab1c680f",
+    "name": "webhook_receiver",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11985759"
+  },
+  "item": [
+    {
+      "name": "post event",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"event_id\": \"{{$randomUUID}}\",\r\n    \"event_type\": \"pass\",\r\n    \"payload\": {\r\n        \"force_success\": false\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/webhooks/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "webhooks",
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "status failed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_id\": \"{{$randomUUID}}\",\r\n    \"event_type\": \"fail\",\r\n    \"payload\": {\r\n        \"force_success\": false\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                ""
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 01 Mar 2026 12:37:35 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.9"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept, Cookie"
+            },
+            {
+              "key": "Allow",
+              "value": "GET, POST, HEAD, OPTIONS"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "283"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"event_id\": \"7280f8b5-4eec-4e91-accf-1f13bae411f5\",\n    \"event_type\": \"fail\",\n    \"payload\": {\n        \"force_success\": false\n    },\n    \"status\": \"failed\",\n    \"attempts\": 1,\n    \"last_error\": \"Processing failed: event_type contains 'fail'\",\n    \"created_at\": \"2026-03-01T12:37:35.001697Z\",\n    \"updated_at\": \"2026-03-01T12:37:35.094661Z\"\n}"
+        },
+        {
+          "name": "status processed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_id\": \"{{$randomUUID}}\",\r\n    \"event_type\": \"pass\",\r\n    \"payload\": {\r\n        \"force_success\": false\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                ""
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 01 Mar 2026 12:38:15 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.9"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept, Cookie"
+            },
+            {
+              "key": "Allow",
+              "value": "GET, POST, HEAD, OPTIONS"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "243"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"event_id\": \"79bb7fc2-6a57-4691-b4df-1727c2ae0680\",\n    \"event_type\": \"pass\",\n    \"payload\": {\n        \"force_success\": false\n    },\n    \"status\": \"processed\",\n    \"attempts\": 1,\n    \"last_error\": null,\n    \"created_at\": \"2026-03-01T12:38:15.129316Z\",\n    \"updated_at\": \"2026-03-01T12:38:15.175669Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "list events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/webhooks",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "webhooks"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "offset",
+              "value": "10",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "processed",
+              "description": "received/processed/failed",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "retry event",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"event_id\": \"cbe8bdfb-2887-4149-95f6-2111698e1887\",\r\n    \"event_type\": \"fail\",\r\n    \"payload\": {\r\n        \"force_success\": true\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/webhooks/:event_id/retry/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "webhooks",
+            ":event_id",
+            "retry",
+            ""
+          ],
+          "variable": [
+            {
+              "key": "event_id",
+              "value": "cbe8bdfb-2887-4149-95f6-2111698e1887"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "payload with force_success false",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_id\": \"7280f8b5-4eec-4e91-accf-1f13bae411f5\",\r\n    \"event_type\": \"fail\",\r\n    \"payload\": {\r\n        \"force_success\": false\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/:event_id/retry/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                ":event_id",
+                "retry",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "event_id",
+                  "value": "7280f8b5-4eec-4e91-accf-1f13bae411f5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 01 Mar 2026 12:39:35 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.9"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept, Cookie"
+            },
+            {
+              "key": "Allow",
+              "value": "POST, OPTIONS"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "283"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"event_id\": \"7280f8b5-4eec-4e91-accf-1f13bae411f5\",\n    \"event_type\": \"fail\",\n    \"payload\": {\n        \"force_success\": false\n    },\n    \"status\": \"failed\",\n    \"attempts\": 2,\n    \"last_error\": \"Processing failed: event_type contains 'fail'\",\n    \"created_at\": \"2026-03-01T12:37:35.001697Z\",\n    \"updated_at\": \"2026-03-01T12:39:35.628893Z\"\n}"
+        },
+        {
+          "name": "payload with force_success true",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_id\": \"7280f8b5-4eec-4e91-accf-1f13bae411f5\",\r\n    \"event_type\": \"fail\",\r\n    \"payload\": {\r\n        \"force_success\": true\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/:event_id/retry/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                ":event_id",
+                "retry",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "event_id",
+                  "value": "7280f8b5-4eec-4e91-accf-1f13bae411f5"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 01 Mar 2026 12:40:01 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.9"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept, Cookie"
+            },
+            {
+              "key": "Allow",
+              "value": "POST, OPTIONS"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "286"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"event_id\": \"7280f8b5-4eec-4e91-accf-1f13bae411f5\",\n    \"event_type\": \"fail\",\n    \"payload\": {\n        \"force_success\": false\n    },\n    \"status\": \"processed\",\n    \"attempts\": 3,\n    \"last_error\": \"Processing failed: event_type contains 'fail'\",\n    \"created_at\": \"2026-03-01T12:37:35.001697Z\",\n    \"updated_at\": \"2026-03-01T12:40:01.860817Z\"\n}"
+        },
+        {
+          "name": "already processed",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_id\": \"59f84f13-4677-4e6f-98ea-ae7cdf675daa\",\r\n    \"event_type\": \"pass\",\r\n    \"payload\": {\r\n        \"force_success\": false\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/:event_id/retry/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "webhooks",
+                ":event_id",
+                "retry",
+                ""
+              ],
+              "variable": [
+                {
+                  "key": "event_id",
+                  "value": "59f84f13-4677-4e6f-98ea-ae7cdf675daa"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 01 Mar 2026 12:41:32 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.9"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept, Cookie"
+            },
+            {
+              "key": "Allow",
+              "value": "POST, OPTIONS"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "37"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Event already processed\"\n}"
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
